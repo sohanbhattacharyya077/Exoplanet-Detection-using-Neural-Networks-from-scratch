@@ -27,9 +27,10 @@ class NeuralN_1L:
         self.A1 = self.relu(self.Z1) # ..layer1
 
         self.Z2 = self.W2 @ self.A1 + self.b2
-        self.A2 = self.softmax(self.Z2)  #.. output layer
+        self.AL = self.softmax(self.Z2)  #.. output layer
+        return self.AL          # y_pred=AL
 
-        return self.A2  # y_pred=A2
-
-    def 
+    def cross_entropy(self, Y):
+        cost=-np.sum(Y*np.log(self.AL))
+        return cost/Y.shape[1]
     
