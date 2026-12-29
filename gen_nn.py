@@ -5,7 +5,7 @@ class NeuralN_1L:
         # initialising size of hidden layer 
         self.hidden_size=hl_size
         
-    def init_parameters(self,X,Y):
+    def init_parameters(self,X,Y):  
         self.W1=np.random.randn(self.hidden_size, X.shape[0])
         self.b1=np.zeros((self.hidden_size, 1))
         self.W2=np.random.randn(Y.shape[0], self.hidden_size)
@@ -21,4 +21,15 @@ class NeuralN_1L:
             expZ[:,j]/=Dr[j]
         return expZ
 
+    def forward_prop(self, X):
+        # Propagation equations:
+        self.Z1 = self.W1 @ X + self.b1
+        self.A1 = self.relu(self.Z1) # ..layer1
+
+        self.Z2 = self.W2 @ self.A1 + self.b2
+        self.A2 = self.softmax(self.Z2)  #.. output layer
+
+        return self.A2  # y_pred=A2
+
+    def 
     
