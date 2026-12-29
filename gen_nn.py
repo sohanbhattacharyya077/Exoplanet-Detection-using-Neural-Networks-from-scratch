@@ -63,8 +63,20 @@ class NeuralN_1L:
             self.b1-=alpha*db1
             self.W2-=alpha*dW2
             self.b2-=alpha*db2
-            (self.Loss_tracker).append(self.cross_entropy(Y))
+            (self.Loss_tracker).append(self.cross_entropy(Y))  
 
+    def predict(self, X):   # works for both single training data(n,1), or set (n,m)
+        y_pred=self.forward_prop(X)
+        # this consists of probabilities of all classes
+        return np.argmax(y_pred, axis=0)  # returning class index
+
+    def accuracy(self, X, Y):  # passing test batch here
+        pred=self.predict(X)
+        actual=np.argmax(Y, axis=0)
+        acc=np.sum(pred==actual)/Y.shape[1]
+        return acc*100
+
+    
 
 
 

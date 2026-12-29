@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# Extracting from dataset
 df1=pd.read_csv("datasets/exodata.csv")
 # print(df.shape)  # (9564,8)
 df=df1.iloc[0:6000]
