@@ -12,7 +12,7 @@ class NeuralN_1L:
         self.b2=np.zeros((Y.shape[0], 1))
 
     def relu(self, Z):
-        return np.max(0, Z)
+        return np.maximum(0, Z)
 
     def softmax(self, ZL):  # ZL consists of each column corr to mth training data output
         expZ=np.exp(ZL)
@@ -49,6 +49,14 @@ class NeuralN_1L:
         dW1=(dZ1 @ X.T)/m
         db1=np.sum(dZ1, axis=1, keepdims=True)/m
 
+        return dW1, db1, dW2, db2
+
+    # Training
+    def batch_grad_desc(self, X, Y, alpha, itn): 
+        Loss_tracker=[]
+        for i in range(itn):
+            y_pred=self.forward_prop(X)    # updating all values
+            
 
 
 
