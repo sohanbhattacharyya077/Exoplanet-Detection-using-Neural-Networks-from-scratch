@@ -33,4 +33,24 @@ class NeuralN_1L:
     def cross_entropy(self, Y):
         cost=-np.sum(Y*np.log(self.AL))
         return cost/Y.shape[1]
+
+    # Computing gradients by back propagation
+    def back_prop(self, X, Y):
+        m=Y.shape[1]
+
+        # Layer 1
+        dZ2=self.AL-Y    # dJ/dZ2
+        dW2=(dZ2 @ (self.A1).T)/m   # dJ/dW2=dJ/dZ2*dZ2/dW2
+        db2=np.sum(dZ2, axis=1, keepdims=True)/m  # dJ/dZ2 * dZ2/db2
+        
+        # Layer 2
+        dA1=(self.W2).T @ dZ2
+        dZ1=dA1*(self.Z1>0) # deriavtive of relu: indicator z>0
+        dW1=(dZ1 @ X.T)/m
+        db1=np.sum(dZ1, axis=1, keepdims=True)/m
+
+
+
+
+
     
