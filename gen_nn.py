@@ -53,10 +53,17 @@ class NeuralN_1L:
 
     # Training
     def batch_grad_desc(self, X, Y, alpha, itn): 
-        Loss_tracker=[]
+        self.init_parameters(X,Y)
+        self.Loss_tracker=[]
         for i in range(itn):
             y_pred=self.forward_prop(X)    # updating all values
-            
+            dW1, db1, dW2, db2=self.back_prop(X, Y)  # gradients
+            # Updating
+            self.W1-=alpha*dW1
+            self.b1-=alpha*db1
+            self.W2-=alpha*dW2
+            self.b2-=alpha*db2
+            (self.Loss_tracker).append(self.cross_entropy(Y))
 
 
 
