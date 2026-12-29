@@ -11,9 +11,14 @@ class NeuralN_1L:
         self.W2=np.random.randn(Y.shape[0], self.hidden_size)
         self.b2=np.zeros((Y.shape[0], 1))
 
-    def relu(self, z):
-        return np.max(0, z)
+    def relu(self, Z):
+        return np.max(0, Z)
 
-    def softmax(self, Z):
-        exp_Z = np.exp(Z - np.max(Z, axis=0, keepdims=True))
-        return exp_Z / np.sum(exp_Z, axis=0, keepdims=True)
+    def softmax(self, ZL):  # ZL consists of each column corr to mth training data output
+        expZ=np.exp(ZL)
+        Dr=np.sum(expZ, axis=0)  # normalizing factor for each column ie each data
+        for j in range(len(ZL[0])):
+            expZ[:,j]/=Dr[j]
+        return expZ
+
+    
