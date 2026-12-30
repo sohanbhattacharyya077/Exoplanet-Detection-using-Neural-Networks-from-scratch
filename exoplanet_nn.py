@@ -46,18 +46,43 @@ X_test = ((X_test.T-mu)/sigma).T
 
 # TRAINING
 from gen_nn import NeuralN_1L
+import time
 
+print("\nBatch Grad Desc") 
+
+t1=time.time()
+nn_bgd=NeuralN_1L(hl_size=8)   # neural network object
+nn_bgd.batch_grad_desc(X_train, Y_train, alpha=0.1, itn=2000)
+
+t2=time.time()
+
+print("Training accuracy:", nn_bgd.accuracy(X_train, Y_train))
+print("Testing accuracy:", nn_bgd.accuracy(X_test, Y_test))
+
+print("Time taken=", t2-t1)
+
+
+#############################
+
+
+print("\nMini Batch Grad Desc") 
+
+t1=time.time()
 nn=NeuralN_1L(hl_size=8)   # neural network object
-nn.batch_grad_desc(X_train, Y_train, alpha=0.1, itn=20000)
+nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=143)
+
+t2=time.time()
 
 print("Training accuracy:", nn.accuracy(X_train, Y_train))
 print("Testing accuracy:", nn.accuracy(X_test, Y_test))
 
+print("Time taken=", t2-t1)
+
+
+
+
 
 ##############
-print("FALSE POSITIVE:", np.sum(np.argmax(Y_train, axis=0) == 0))
-print("CANDIDATE:", np.sum(np.argmax(Y_train, axis=0) == 1))
-print("CONFIRMED:", np.sum(np.argmax(Y_train, axis=0) == 2))
 
 pred = nn.predict(X_test)
 
@@ -74,14 +99,27 @@ for a, p in zip(actual, pred):
 
 print(cm)
 
+# Plotting cost functions
 
+plt.plot(nn.Cost_upd[2:], label="Mini Batch GD")
+plt.plot(nn_bgd.Loss_tracker[2:], label="Batch GD")
 
-
-plt.plot(nn.Loss_tracker)
 plt.xlabel("Iterations")
 plt.ylabel("Cross Entropy Loss")
 plt.title("Cost vs Iterations")
 plt.grid()
+plt.legend()
+
+plt.savefig("results/Mini_BatchGD_Cost_curve.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+plt.figure()
+plt.plot(nn.Cost_itn[2:])
+plt.xlabel("Iterations")
+plt.ylabel("Cross Entropy Loss")
+plt.grid()
+
+plt.savefig("results/Cost_vs_Itn_for_MiniBGD.jpg")
 plt.show()
 
 

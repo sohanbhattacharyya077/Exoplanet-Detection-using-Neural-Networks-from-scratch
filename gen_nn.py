@@ -15,6 +15,7 @@ class NeuralN_1L:
         return np.maximum(0, Z)
 
     def softmax(self, ZL):  # ZL consists of each column corr to mth training data output
+        ZL = ZL - np.max(ZL, axis=0, keepdims=True)
         expZ=np.exp(ZL)
         Dr=np.sum(expZ, axis=0)  # normalizing factor for each column ie each data
         for j in range(len(ZL[0])):
@@ -67,17 +68,18 @@ class NeuralN_1L:
 
     
     # Creating a mini batch gd func to reduce computation time
-    def mini_batch_gd(self, X, Y, alpha, batch_size, itnb):
+    def mini_batch_gd(self, X, Y, alpha, batch_size, itn):
         self.init_parameters(X,Y)
-        self.Loss_trackerm=[]
+        self.Cost_upd=[]
+        self.Cost_itn=[]
         m=X.shape[1]
         nbatch=m//batch_size+1   # no of batches
         
-        for i in range(itnb):   # repeating on the entire set of batches
+        for i in range(itn):   # repeating on the entire set of batches
             for j in range(nbatch):
                 # extracting batches
                 start=j*batch_size
-                end=min(j*batch_size, m)  # for the last incomplete batch
+                end=min((j+1)*batch_size, m)  # for the last incomplete batch
                 X_batch=X[:, start:end]
                 Y_batch=Y[:, start:end]
 
@@ -90,7 +92,15 @@ class NeuralN_1L:
                 self.W2-=alpha*dW2
                 self.b2-=alpha*db2
 
-                self.Loss_Trackerm.apppend(self.cross_entropy(Y_batch))
+                # Computing loss after each updation
+                self.Cost_upd.append(self.cross_entropy(Y_batch))
+
+            # Compputing loss wrt Y after each itn
+            self.forward_prop()
+            self.Cost_itn.append(self.cross_entropy(Y))
+            
+
+            
 
 
 
