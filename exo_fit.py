@@ -65,8 +65,6 @@ print("Time taken=", t2-t1)
 
 
 
-
-
 ##############
 
 pred = nn.predict(X_test)
@@ -96,4 +94,11 @@ plt.title("MiniBGD Cost vs Iterations")
 plt.savefig("results/Cost_vs_Itn_for_MiniBGD.jpg")
 plt.show()
 
+
+# Plotting decision boundaries taking two features
+Xg=X[:,:2]
+meanX=np.mean(X, axis=1, keepdims=True) # other four features are held at their standardised means
+x_min,x_max = X[0].min(), X[0].max()
+y_min,y_max = X[1].min(), X[1].max()
+xx,yy=np.meshgrid(np.linspace(x_min, x_max, 300), np.linspace(y_min, y_max, 300))
 
