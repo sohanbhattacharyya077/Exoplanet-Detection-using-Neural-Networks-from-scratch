@@ -54,7 +54,7 @@ print("\nMini Batch Grad Desc")
 
 t1=time.time()
 nn=NeuralN_1L(hl_size=8)   # neural network object
-nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=5000)
+nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=500)
 
 t2=time.time()
 
@@ -85,6 +85,7 @@ print(cm)
 
 # Plotting cost functions
 
+plt.figure()
 plt.plot(nn.Cost_itn[2:])
 plt.xlabel("Iterations")
 plt.ylabel("Cross Entropy Loss")
@@ -96,9 +97,42 @@ plt.show()
 
 
 # Plotting decision boundaries taking two features
-Xg=X[:,:2]
-meanX=np.mean(X, axis=1, keepdims=True) # other four features are held at their standardised means
-x_min,x_max = X[0].min(), X[0].max()
-y_min,y_max = X[1].min(), X[1].max()
-xx,yy=np.meshgrid(np.linspace(x_min, x_max, 300), np.linspace(y_min, y_max, 300))
+
+
+meanX=np.mean(X_train, axis=1) # other four features are held at their standardised means
+x_min,x_max = X_train[0,:].min(), X_train[0,:].max()
+y_min,y_max = X_train[1,:].min(), X_train[1,:].max()
+
+x1=np.linspace(x_min, x_max, 300)
+x2=np.linspace(y_min, y_max, 300)
+
+X_plot=np.zeros((len(x1)*len(x2), 6))
+c=0
+for i in range(len(x1)):  
+    for j in range(len(x2)): 
+        X_plot[c,:]=meanX    # for other four features
+        X_plot[c,0]=x1[i]
+        X_plot[c,1]=x2[j]
+        c+=1
+
+Y_plot=nn.predict(X_plot.T)
+plt.scatter(X_plot[:,0], X_plot[:,1], c=Y_plot, cmap="viridis", alpha=0.1, s=2)
+
+# Plotting actual points
+Y_actual=np.argmax(Y_train, axis=0)
+plt.scatter(X_train[0,:], X_train[1,:], c=Y_actual, cmap="viridis", edgecolors="black", s=15)
+
+plt.xlabel("Standardised koi_period")
+plt.ylabel("Standardised koi_depth")
+plt.title("Decision Boundaries")
+plt.colorbar(ticks=[0, 1, 2], label="Class")
+
+plt.savefig("results/Decision_Boundary.png")
+plt.show()
+
+
+print("Grid predictions:")
+print(np.unique(Y_plot, return_counts=True))
+
+
 
