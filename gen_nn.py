@@ -56,7 +56,7 @@ class NeuralN_1L:
         self.init_parameters(X,Y)
         self.Loss_tracker=[]
         for i in range(itn):
-            y_pred=self.forward_prop(X)    # updating all values
+            self.forward_prop(X)    # updating all values
             dW1, db1, dW2, db2=self.back_prop(X, Y)  # gradients
             # Updating
             self.W1-=alpha*dW1
@@ -64,6 +64,30 @@ class NeuralN_1L:
             self.W2-=alpha*dW2
             self.b2-=alpha*db2
             (self.Loss_tracker).append(self.cross_entropy(Y))  
+
+    
+    # Creating a mini batch gd func to reduce computation time
+    def mini_batch_gd(self, X, Y, alpha, batch_size, itnb):
+        self.init_parameters(X,Y)
+        self.Loss_tracker=[]
+        m=X.shape[1]
+        nbatch=m//batch_size+1   # no of batches
+
+        for i in range(itnb):   # repeating on the entire set of batches
+            for j in range(nbatch):
+                # extracting batches
+                start=j*batch_size
+                end=min(j*batch_size, m)  # for the last incomplete batch
+                X_batch=X[:, start:end]
+                Y_batch=Y[:, start:end]
+
+                # applying grad desc
+                self.forward_prop(X_batch)
+                dW1, db1, dW2, db2 = self.back_prop(X_batch, Y_batch)
+
+
+
+
 
     def predict(self, X):   # works for both single training data(n,1), or set (n,m)
         y_pred=self.forward_prop(X)
