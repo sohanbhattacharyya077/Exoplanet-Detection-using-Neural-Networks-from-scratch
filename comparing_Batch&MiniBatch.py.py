@@ -96,5 +96,5 @@ plt.legend()
 plt.savefig("results/Mini_BatchGD_Cost_curve.png", dpi=300, bbox_inches="tight")
 plt.show()
 
-#
+
 
