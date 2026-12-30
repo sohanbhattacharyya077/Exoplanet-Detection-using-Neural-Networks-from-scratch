@@ -52,7 +52,7 @@ print("\nBatch Grad Desc")
 
 t1=time.time()
 nn_bgd=NeuralN_1L(hl_size=8)   # neural network object
-nn_bgd.batch_grad_desc(X_train, Y_train, alpha=0.1, itn=2000)
+nn_bgd.batch_grad_desc(X_train, Y_train, alpha=0.01, itn=10000)
 
 t2=time.time()
 
@@ -69,7 +69,7 @@ print("\nMini Batch Grad Desc")
 
 t1=time.time()
 nn=NeuralN_1L(hl_size=8)   # neural network object
-nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=143)
+nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=714)
 
 t2=time.time()
 
@@ -79,25 +79,8 @@ print("Testing accuracy:", nn.accuracy(X_test, Y_test))
 print("Time taken=", t2-t1)
 
 
-
-
-
 ##############
 
-pred = nn.predict(X_test)
-
-for i, name in enumerate(["FALSE POSITIVE", "CANDIDATE", "CONFIRMED"]):
-    print(name, np.sum(pred == i))
-
-pred = nn.predict(X_test)
-actual = np.argmax(Y_test, axis=0)
-
-cm = np.zeros((3, 3), dtype=int)
-
-for a, p in zip(actual, pred):
-    cm[a, p] += 1
-
-print(cm)
 
 # Plotting cost functions
 
@@ -113,13 +96,5 @@ plt.legend()
 plt.savefig("results/Mini_BatchGD_Cost_curve.png", dpi=300, bbox_inches="tight")
 plt.show()
 
-plt.figure()
-plt.plot(nn.Cost_itn[2:])
-plt.xlabel("Iterations")
-plt.ylabel("Cross Entropy Loss")
-plt.grid()
-
-plt.savefig("results/Cost_vs_Itn_for_MiniBGD.jpg")
-plt.show()
-
+#
 

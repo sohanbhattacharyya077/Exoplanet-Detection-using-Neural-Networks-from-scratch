@@ -96,7 +96,7 @@ class NeuralN_1L:
                 self.Cost_upd.append(self.cross_entropy(Y_batch))
 
             # Compputing loss wrt Y after each itn
-            self.forward_prop()
+            self.forward_prop(X)
             self.Cost_itn.append(self.cross_entropy(Y))
             
 
