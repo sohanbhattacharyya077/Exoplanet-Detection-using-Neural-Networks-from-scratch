@@ -54,7 +54,7 @@ print("\nMini Batch Grad Desc")
 
 t1=time.time()
 nn=NeuralN_1L(hl_size=8)   # neural network object
-nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=500)
+nn.mini_batch_gd(X_train, Y_train, alpha=0.1, batch_size=501, itn=5000)
 
 t2=time.time()
 
@@ -99,7 +99,7 @@ plt.show()
 # Plotting decision boundaries taking two features
 
 
-meanX=np.mean(X_train, axis=1) # other four features are held at their standardised means
+meanX=np.mean(X_train, axis=1)-0.5 # other four features are held at their standardised means
 x_min,x_max = X_train[0,:].min(), X_train[0,:].max()
 y_min,y_max = X_train[1,:].min(), X_train[1,:].max()
 
